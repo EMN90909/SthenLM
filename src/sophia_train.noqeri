@@ -1,0 +1,26 @@
+// SthenLM: Pure Noqeri Sophia training & T5 STE loop
+
+fn quantize_trit(w: float) -> int {
+    if w > 0.33 {
+        return 1;
+    }
+    if w < -0.33 {
+        return -1;
+    }
+    return 0;
+}
+
+fn sophia_step(w: float, x: float, target: float, lr: float) -> float {
+    let q = quantize_trit(w);
+    let pred = (q as float) * x;
+    let err = pred - target;
+    let grad = err * x;
+    return w - lr * grad;
+}
+
+fn sophia_loss(w: float, x: float, target: float) -> float {
+    let q = quantize_trit(w);
+    let pred = (q as float) * x;
+    let err = pred - target;
+    return err * err;
+}
