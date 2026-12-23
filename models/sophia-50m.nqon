@@ -1,0 +1,10 @@
+{
+  name: "sophia-50m"
+  family: "Sophia"
+  weights: "T5"
+  vocab_size: 32000
+  hidden_dim: 512
+  num_layers: 8
+  num_heads: 8
+  context_len: 2048
+}

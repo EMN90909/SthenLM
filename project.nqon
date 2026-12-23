@@ -1,0 +1,8 @@
+{
+  name: "sthenlm"
+  version: "0.1.0"
+  description: "Native LLM training and Sophia model framework built on Sthen"
+  dependencies: {
+    sthen: "../Sthen"
+  }
+}

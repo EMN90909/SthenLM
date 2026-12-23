@@ -1,0 +1,11 @@
+{
+  name: "sophia-1-32b"
+  family: "Sophia"
+  weights: "T5"
+  attention: "MLA"
+  reasoning: "RNE+ACT"
+  experts: "MoE"
+  total_params: "32B"
+  active_params: "4B"
+  license: "proprietary"
+}
