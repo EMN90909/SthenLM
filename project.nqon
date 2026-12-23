@@ -1,8 +1,5 @@
-{
-  name: "sthenlm"
-  version: "0.1.0"
-  description: "Native LLM training and Sophia model framework built on Sthen"
-  dependencies: {
-    sthen: "../Sthen"
-  }
-}
+name = sthenlm
+version = "0.1.0"
+edition = "2026"
+entry = src/train_cli.noqeri
+profile = executable

@@ -1,0 +1,42 @@
+import "std/file";
+import "../../Sthen/src/stack.noqeri";
+import "../../Sthen/src/formats.noqeri";
+import "../../Sthen/src/kernels.noqeri";
+import "../src/dataset.noqeri";
+import "../src/sophia_train.noqeri";
+
+fn run_dataset_test() -> int {
+    let nqsv_buf: [u8; 4096];
+    let nqsv_len = readText("data/nqsv/sophia_train.nqsv", slice(nqsv_buf));
+    if nqsv_len <= (0 as isize) { return 1; }
+    let nqsv_u = nqsv_len as usize;
+    if count_nqsv_rows_bounded(slice(nqsv_buf), nqsv_u) != (9 as isize) { return 2; }
+
+    let nqonl_buf: [u8; 4096];
+    let nqonl_len = readText("data/nqonl/sophia_train.nqonl", slice(nqonl_buf));
+    if nqonl_len <= (0 as isize) { return 3; }
+    if validate_nqonl_bounded(slice(nqonl_buf), nqonl_len as usize) != 8 { return 4; }
+
+    let xs: [float; 16];
+    let ys: [float; 16];
+    let count = parse_nqsv_xy(slice(nqsv_buf), nqsv_u, slice(xs), slice(ys), 16 as usize);
+    if count != (8 as usize) { return 5; }
+
+    let w_packed: [u8; 1];
+    w_packed[0] = 122 as u8;
+    if nq_t5_validate_buffer(slice(w_packed), 1 as usize) != 0 { return 6; }
+
+    let strategy = nq_etch_default_strategy();
+    let x_vec: [float; 1];
+    let out_vec: [float; 1];
+    x_vec[0] = xs[0];
+    if nq_ternary_matvec_strategy_f64(strategy, slice(w_packed), 1 as usize, 1 as usize, 2.0, slice(x_vec), slice(out_vec)) != (0 as isize) {
+        return 7;
+    }
+    if out_vec[0] != ys[0] { return 8; }
+    return 0;
+}
+
+if run_dataset_test() != 0 {
+    print("FAIL sophia_dataset_test");
+}
